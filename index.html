@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newton’s Third Law — Course Preview</title>
+<style>
+:root{--red:#b51f35;--navy:#183b5b;--blue:#286b94;--ink:#1d2b38;--muted:#617180;--line:#dce4ea;--bg:#f2f5f7;--pale-red:#fff1f2;--pale-blue:#edf6fb;--green:#24734e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit}a{color:#155f92}
+.schoolbar{background:var(--navy);color:white;padding:10px clamp(16px,4vw,52px);display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:58px}.brand{display:flex;align-items:center;gap:12px;font-weight:750}.crest{width:34px;height:34px;border-radius:50%;background:white;color:var(--red);display:grid;place-items:center;font-size:13px;font-weight:900}.schoolbar small{color:#d9e7f0}
+.coursebar{background:white;border-bottom:1px solid var(--line);padding:12px clamp(16px,4vw,52px);display:flex;justify-content:space-between;gap:20px}.course-title{font-weight:750;color:var(--navy)}.course-label{font-size:13px;color:var(--muted)}
+.layout{max-width:1260px;margin:28px auto;padding:0 20px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}aside,main{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 34px #182e4217}aside{padding:19px 14px;align-self:start}main{min-height:630px;overflow:hidden;display:flex;flex-direction:column}
+.side-heading{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:0 10px 10px}.lesson-nav{display:grid;gap:5px}.lesson-nav button{border:0;background:transparent;color:var(--ink);width:100%;border-radius:9px;padding:11px 10px;text-align:left;cursor:pointer;display:flex;gap:10px;align-items:center}.lesson-nav button:hover{background:#f4f7f9}.lesson-nav button.active{background:var(--pale-red);color:#88192a;font-weight:750}.lesson-nav button.done .num{background:var(--green);color:white}.lesson-nav button:disabled{opacity:.55;cursor:not-allowed}.num{flex:0 0 25px;height:25px;border-radius:50%;background:#eaf0f4;color:var(--navy);display:grid;place-items:center;font-size:12px;font-weight:800}
+.progressbox{border-top:1px solid var(--line);margin-top:16px;padding:16px 10px 5px}.progressline{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}.track{height:8px;background:#e8edf1;border-radius:9px;overflow:hidden}.fill{height:100%;width:16.67%;background:var(--red);transition:width .25s}
+.topline{padding:12px 26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.screen{display:none;padding:clamp(24px,5vw,48px);flex:1}.screen.active{display:block}.gate{display:none;background:#fff7e8;color:#684609;border-bottom:1px solid #ead5a6;padding:10px 26px;font-size:14px}.gate.show{display:block}
+.eyebrow{color:var(--red);text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:850;margin-bottom:9px}h1,h2,h3{color:var(--navy);line-height:1.18;margin:0 0 14px}h1{font-size:clamp(32px,4.5vw,52px);max-width:720px}h2{font-size:clamp(27px,3vw,36px)}h3{font-size:19px}p{margin:0 0 14px}.lede{color:#465a68;font-size:18px;max-width:740px}
+.hero{margin:22px 0;border-radius:14px;padding:24px;background:linear-gradient(115deg,#173d5d,#235f82);color:white;display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}.hero h2{color:white;font-size:25px}.hero p{color:#e8f2f8}.hero .tag{color:#ffd9df;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.hero-art{width:100%;max-height:190px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}.card{border:1px solid var(--line);border-radius:12px;padding:17px;background:white}.card.red{background:var(--pale-red);border-color:#f3cbd1}.card.blue{background:var(--pale-blue);border-color:#d2e6f1}.callout{border-left:4px solid var(--red);background:#fff7f7;padding:14px 17px;margin:18px 0;border-radius:0 9px 9px 0}.formula{display:inline-block;background:var(--navy);color:white;border-radius:9px;padding:11px 17px;font-size:21px;font-weight:750;margin:7px 0 15px}
+.diagram{border:1px solid var(--line);border-radius:13px;background:#f8fafb;padding:12px;margin:18px 0}.diagram svg{display:block;width:100%;height:auto;max-height:245px}.caption{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 0}
+.question{background:#f7f9fa;border:1px solid var(--line);padding:18px;border-radius:12px;margin:18px 0}.answers{display:grid;gap:8px;margin-top:12px}.answer{cursor:pointer;text-align:left;background:white;border:1px solid #cfd9e0;padding:11px 13px;border-radius:8px;color:var(--ink)}.answer:hover{border-color:var(--blue);background:#f3f9fc}.answer.correct{border:2px solid var(--green);background:#eef8f2}.answer.incorrect{border:2px solid var(--red);background:var(--pale-red)}.feedback{margin-top:12px;font-weight:650;min-height:25px}
+.scenario{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.scenario button{cursor:pointer;border:1px solid var(--line);border-radius:11px;background:white;padding:15px;text-align:left;color:var(--ink)}.scenario button:hover,.scenario button.selected{border-color:var(--blue);background:var(--pale-blue)}.scenario strong{display:block;color:var(--navy);margin-bottom:5px}
+.sourcebox{border-top:1px solid var(--line);padding-top:15px;margin-top:22px;color:var(--muted);font-size:13px}.sourcebox a{margin-right:12px}.controls{border-top:1px solid var(--line);padding:15px 25px;display:flex;justify-content:space-between;align-items:center;gap:12px}.btn{border:1px solid #cbd6de;background:white;border-radius:8px;padding:10px 15px;color:var(--navy);font-weight:700;cursor:pointer}.btn:hover{background:#f4f7f9}.btn.primary{background:var(--red);color:white;border-color:var(--red)}.btn.primary:hover{background:#88192a}.btn:disabled{opacity:.42;cursor:not-allowed}.controls span{font-size:13px;color:var(--muted)}.finish{display:none;background:#eff8f2;border:1px solid #c9e7d3;border-radius:10px;padding:15px;margin-top:14px}.finish.show{display:block}
+.rocket-wrap{border:1px solid var(--line);border-radius:13px;background:#102d49;color:white;padding:20px;margin:18px 0}.rocket-wrap svg{width:100%;height:auto;max-height:270px;display:block}.rocket-status{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;color:#d9e7f0;font-size:14px}.rocket-status strong{color:white}.rocket-body{transition:transform .7s ease}.rocket-flame,.rocket-arrow{opacity:.15;transition:opacity .2s}.firing .rocket-body{animation:rise 1.8s ease-in-out infinite alternate}.firing .rocket-flame,.firing .rocket-arrow{opacity:1}@keyframes rise{to{transform:translateY(-13px)}}.engine-feedback{min-height:48px;margin-top:12px;padding:12px 14px;background:#edf6fb;color:var(--ink);border-radius:9px}
+@media(max-width:800px){.layout{grid-template-columns:1fr;margin-top:14px}aside{padding:13px}.lesson-nav{grid-template-columns:repeat(3,1fr)}.lesson-nav button{justify-content:center;padding:8px 4px;font-size:11px}.lesson-nav button .label{display:none}.progressbox{padding-top:12px}}
+@media(max-width:560px){.schoolbar,.coursebar{align-items:flex-start;flex-direction:column;gap:6px}.hero,.grid2,.scenario{grid-template-columns:1fr}.hero-art{max-height:145px}.topline{padding:11px 17px}.screen{padding:24px 19px}.controls{padding:13px 16px}.gate{padding:10px 17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="schoolbar"><div class="brand"><span class="crest">SHS</span><span>Learning at Springville High</span></div><small>Science • Physics</small></header>
+<div class="coursebar"><div class="course-title">Newton’s Third Law</div><div class="course-label">Interactive course preview · about 14 minutes</div></div>
+
+<div class="layout">
+<aside aria-label="Course sections">
+  <div class="side-heading">Course contents</div>
+  <nav class="lesson-nav">
+    <button class="active" data-go="0"><span class="num">1</span><span class="label">Start here</span></button>
+    <button data-go="1"><span class="num">2</span><span class="label">The rule</span></button>
+    <button data-go="2"><span class="num">3</span><span class="label">Find the pair</span></button>
+    <button data-go="3"><span class="num">4</span><span class="label">Real-world examples</span></button>
+    <button data-go="4"><span class="num">5</span><span class="label">Rockets in space</span></button>
+    <button data-go="5"><span class="num">6</span><span class="label">Check your learning</span></button>
+  </nav>
+  <div class="progressbox"><div class="progressline"><span>Progress</span><span id="progressText">1 of 6</span></div><div class="track"><div class="fill" id="progressFill"></div></div></div>
+</aside>
+
+<main>
+<div class="topline"><span id="sectionLabel">WELCOME</span><span>Complete each page activity to continue</span></div>
+<div class="gate" id="gateMessage" role="status" aria-live="polite"></div>
+
+<section class="screen active">
+  <div class="eyebrow">Physics · Motion and forces</div><h1>Every push comes with a partner.</h1>
+  <p class="lede">Discover how paired forces explain walking, swimming, and rocket flight—and why those forces don’t cancel each other out.</p>
+  <div class="hero">
+    <div><div class="tag">Today’s big idea</div><h2>Forces come in equal, opposite pairs.</h2><p>When one object pushes or pulls another, both objects feel a force. The pair acts on two different objects.</p></div>
+    <svg class="hero-art" viewBox="0 0 390 190" role="img" aria-label="Two skaters push away from each other with opposite force arrows">
+      <defs><marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ffccd4"/></marker><marker id="arrB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#9ed7f4"/></marker></defs>
+      <path d="M24 156 H366" stroke="#c7dce8" stroke-width="3"/>
+      <circle cx="117" cy="57" r="19" fill="#f5c7a6"/><path d="M117 78v45m0-31-26 15m26-14 23 14m-23 16-17 28m17-28 20 27" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="272" cy="57" r="19" fill="#dba984"/><path d="M272 78v45m0-31 26 15m-26-14-23 14m23 16 17 28m-17-28-20 27" stroke="#d7effb" stroke-width="9" stroke-linecap="round"/>
+      <path d="M108 91 H43" stroke="#ffccd4" stroke-width="5" marker-end="url(#arrA)"/><path d="M281 91 H346" stroke="#9ed7f4" stroke-width="5" marker-end="url(#arrB)"/>
+      <text x="45" y="25" fill="#fff" font-size="12" font-weight="700">force on left skater</text><text x="230" y="25" fill="#fff" font-size="12" font-weight="700">force on right skater</text>
+    </svg>
+  </div>
+  <div class="grid2"><div class="card red"><h3>By the end, you can…</h3><p>State the law, name both objects in a force pair, and explain why the forces don’t cancel.</p></div><div class="card blue"><h3>Start with a prediction</h3><p>If you push a wall, does the wall push back on you? Keep your answer in mind as you explore.</p></div></div>
+</section>
+
+<section class="screen">
+  <div class="eyebrow">Section 1 · The rule</div><h2>What does Newton’s third law say?</h2>
+  <p>Whenever object A exerts a force on object B, object B exerts a force of equal strength in the opposite direction on object A.</p>
+  <div class="formula">F<sub>A on B</sub> = −F<sub>B on A</sub></div>
+  <div class="grid2"><div class="card red"><h3>Equal strength</h3><p>The two forces have the same magnitude. If your hand pushes a table with 20 N, the table pushes your hand with 20 N.</p></div><div class="card blue"><h3>Opposite directions</h3><p>The forces point in opposite directions along the same interaction. The hand pushes the table; the table pushes the hand back.</p></div></div>
+  <div class="callout"><strong>Key detail:</strong> A force pair always acts on two different objects. We name each force by its source and the object it acts on.</div>
+  <div class="question"><strong>Quick check:</strong> Your hand pushes on a wall. Which force is the partner in the third-law pair?<div class="answers"><button class="answer" data-correct="false">The wall’s upward support force on the floor.</button><button class="answer" data-correct="true">The wall’s force pushing back on your hand.</button><button class="answer" data-correct="false">Your hand’s force on your arm.</button></div><div class="feedback" aria-live="polite"></div></div>
+  <div class="sourcebox">Learning reference: <a href="https://openstax.org/books/physics/pages/4-4-newtons-third-law-of-motion" target="_blank" rel="noreferrer">OpenStax Physics, §4.4</a><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-third-law-action-reaction/" target="_blank" rel="noreferrer">NASA Glenn Research Center</a></div>
+</section>
+
+<section class="screen">
+  <div class="eyebrow">Section 2 · Find the pair</div><h2>Two forces. Two objects.</h2>
+  <p>Let’s map the interaction when a person pushes a wall. Choose the force on each object to complete the pair.</p>
+  <div class="diagram"><svg viewBox="0 0 700 240" role="img" aria-label="Person pushes wall to the right; wall pushes person to the left">
+    <defs><marker id="arrC" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L0,8 L9,4 z" fill="#b51f35"/></marker><marker id="arrD" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L0,8 L9,4 z" fill="#286b94"/></marker></defs>
+    <rect x="468" y="28" width="76" height="152" rx="5" fill="#cad6dc"/><path d="M510 34v140M485 55h42M485 92h42M485 129h42" stroke="#aab9c2" stroke-width="2"/>
+    <circle cx="310" cy="66" r="20" fill="#d6a482"/><path d="M310 88v54m0-37-28 18m28-18 43 13m-43 24-18 38m18-38 27 37" stroke="#183b5b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M355 124H455" stroke="#b51f35" stroke-width="6" marker-end="url(#arrC)"/><path d="M455 151H355" stroke="#286b94" stroke-width="6" marker-end="url(#arrD)"/>
+    <text x="366" y="88" fill="#88192a" font-size="14" font-weight="700">hand on wall</text><text x="356" y="190" fill="#155f92" font-size="14" font-weight="700">wall on hand</text>
+    <text x="285" y="226" fill="#183b5b" font-size="14" font-weight="700">PERSON</text><text x="466" y="226" fill="#183b5b" font-size="14" font-weight="700">WALL</text>
+  </svg><p class="caption">Equal magnitude, opposite directions; each force acts on a different object.</p></div>
+  <div class="question"><strong>Check your thinking:</strong> If the hand pushes the wall to the right, what is the partner force?<div class="answers"><button class="answer" data-correct="true">The wall pushes the hand to the left.</button><button class="answer" data-correct="false">The wall pushes the hand to the right.</button><button class="answer" data-correct="false">The wall pushes the floor downward.</button></div><div class="feedback" aria-live="polite"></div></div>
+  <div class="callout"><strong>Why don’t they cancel?</strong> Forces cancel only when they act on the same object. Here, one force acts on the wall and the other acts on the hand.</div>
+</section>
+
+<section class="screen">
+  <div class="eyebrow">Section 3 · In the real world</div><h2>Look for the interaction.</h2><p>Pick a situation to reveal its force pair. Ask: who pushes whom, and what pushes back?</p>
+  <div class="scenario"><button data-scene="walk"><strong>Walking forward</strong>What pushes the ground backward?</button><button data-scene="rocket"><strong>Rocket launch</strong>What does the rocket push as it rises?</button><button data-scene="swim"><strong>Swimming away</strong>What pushes the swimmer forward?</button><button data-scene="ball"><strong>Catching a ball</strong>What force does the ball feel?</button></div>
+  <div class="card blue" id="sceneResult"><h3>Choose a situation above</h3><p>We’ll identify both objects and both forces.</p></div>
+  <div class="callout"><strong>Another common mix-up:</strong> Equal forces don’t mean equal motion. Acceleration also depends on an object’s mass and on the other forces acting on it.</div>
+  <div class="sourcebox">Explore: <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-third-law-action-reaction/" target="_blank" rel="noreferrer">NASA on thrust and aircraft</a><a href="https://openstax.org/books/physics/pages/4-4-newtons-third-law-of-motion" target="_blank" rel="noreferrer">OpenStax examples</a></div>
+</section>
+
+<section class="screen">
+  <div class="eyebrow">Section 4 · Rockets in space</div><h2>A rocket doesn’t need air to push against.</h2>
+  <p>A rocket carries propellant with it. Its engine pushes hot exhaust gases backward; those gases push the rocket forward with an equal force. The rocket and exhaust are the two interacting objects.</p>
+  <div class="rocket-wrap" id="rocketScene">
+    <svg viewBox="0 0 700 270" role="img" aria-label="Rocket sends exhaust downward while an equal and opposite thrust arrow points upward">
+      <defs><marker id="rocketUp" markerWidth="10" markerHeight="10" refX="5" refY="2" orient="auto"><path d="M0,8 L5,0 L10,8 z" fill="#ffd1d8"/></marker><marker id="rocketDown" markerWidth="10" markerHeight="10" refX="5" refY="8" orient="auto"><path d="M0,0 L5,8 L10,0 z" fill="#9ed7f4"/></marker></defs>
+      <circle cx="90" cy="56" r="2" fill="white"/><circle cx="580" cy="68" r="2" fill="white"/><circle cx="550" cy="205" r="2" fill="white"/><circle cx="135" cy="200" r="2" fill="white"/><circle cx="630" cy="140" r="2" fill="white"/>
+      <g class="rocket-body"><path d="M345 67 Q350 42 355 67 L380 150 L330 150 Z" fill="#f3f6f8" stroke="#b8ccd9" stroke-width="3"/><circle cx="355" cy="94" r="8" fill="#4a8bb4"/><path d="M330 140 L311 166 L333 159 M380 140 L399 166 L377 159" fill="#b51f35" stroke="#f0b9c2" stroke-width="2"/><path d="M340 150 L338 165 L372 165 L370 150" fill="#d4e2ea"/></g>
+      <path class="rocket-arrow" d="M405 151 V78" stroke="#ffd1d8" stroke-width="6" marker-end="url(#rocketUp)"/><text x="420" y="104" fill="#fff" font-size="15" font-weight="700">thrust on rocket</text>
+      <path class="rocket-arrow" d="M305 157 V231" stroke="#9ed7f4" stroke-width="6" marker-end="url(#rocketDown)"/><text x="154" y="221" fill="#d9effa" font-size="15" font-weight="700">rocket pushes exhaust backward</text>
+      <g class="rocket-flame"><path d="M344 166 Q355 210 366 166 Q359 177 355 169 Q350 178 344 166" fill="#ffc45b"/><path d="M350 166 Q355 191 360 166" fill="#ffefe0"/></g>
+      <text x="270" y="254" fill="#d9e7f0" font-size="13">No air required: the rocket pushes on its own exhaust.</text>
+    </svg>
+    <div class="rocket-status"><span><strong id="engineState">Engine off</strong> · Use the control to see the force pair.</span><button class="btn primary" id="engineButton" aria-pressed="false">Start the engine</button></div>
+    <div class="engine-feedback" id="engineFeedback" aria-live="polite">With the engine off, there is no thrust in this simplified example. Toggle the engine to see what changes when the rocket ejects propellant.</div>
+  </div>
+  <div class="callout"><strong>In space:</strong> The rocket moves by exchanging momentum with the exhaust it carries. It is not pushing on air or on empty space; the exhaust pushes back on the rocket.</div>
+  <div class="sourcebox">More: <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-third-law-action-reaction/" target="_blank" rel="noreferrer">NASA Glenn Research Center: Newton’s Third Law and propulsion</a></div>
+</section>
+
+<section class="screen">
+  <div class="eyebrow">Section 5 · Check your learning</div><h2>Can you spot the force pair?</h2><p>Answer all five questions. Choose an answer to get feedback, then check your score.</p>
+  <div id="quiz">
+    <div class="question" data-quiz><strong>1. A swimmer pushes the pool wall with their feet. Which is the third-law partner?</strong><div class="answers"><button class="answer" data-correct="false">The swimmer’s weight pulling downward.</button><button class="answer" data-correct="true">The wall pushing the swimmer forward.</button><button class="answer" data-correct="false">The water pushing the wall upward.</button></div><div class="feedback" aria-live="polite"></div></div>
+    <div class="question" data-quiz><strong>2. Why don’t the two forces in a third-law pair cancel?</strong><div class="answers"><button class="answer" data-correct="false">They have different strengths.</button><button class="answer" data-correct="false">They happen at different times.</button><button class="answer" data-correct="true">They act on different objects.</button></div><div class="feedback" aria-live="polite"></div></div>
+    <div class="question" data-quiz><strong>3. A rocket pushes exhaust gases downward. What is the partner force?</strong><div class="answers"><button class="answer" data-correct="true">The gases push the rocket upward.</button><button class="answer" data-correct="false">Air pushes the rocket upward.</button><button class="answer" data-correct="false">Gravity pushes the rocket upward.</button></div><div class="feedback" aria-live="polite"></div></div>
+    <div class="question" data-quiz><strong>4. Quantitative: A student pushes a cart to the right with a force of 18 N. Which force pairs with this force?</strong><div class="answers"><button class="answer" data-correct="false">The cart pushes the student 18 N to the right.</button><button class="answer" data-correct="true">The cart pushes the student 18 N to the left.</button><button class="answer" data-correct="false">The cart pushes the student 9 N to the left.</button></div><div class="feedback" aria-live="polite"></div></div>
+    <div class="question" data-quiz><strong>5. In space, a rocket expels exhaust backward with a force of 1,200 N. What force does the exhaust exert on the rocket?</strong><div class="answers"><button class="answer" data-correct="true">1,200 N forward, opposite the exhaust’s motion.</button><button class="answer" data-correct="false">No force, because there is no air.</button><button class="answer" data-correct="false">A smaller force forward, because the rocket is heavier.</button></div><div class="feedback" aria-live="polite"></div></div>
+    <button class="btn primary" id="scoreBtn">See my score</button><div class="finish" id="finish" aria-live="polite"></div>
+  </div>
+  <div class="sourcebox"><strong>Sources and image note</strong><br>Course explanations are adapted in original wording from <a href="https://openstax.org/books/physics/pages/4-4-newtons-third-law-of-motion" target="_blank" rel="noreferrer">OpenStax Physics §4.4</a> and <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-third-law-action-reaction/" target="_blank" rel="noreferrer">NASA Glenn Research Center</a>. OpenStax textbook content is CC BY 4.0; see the linked source for license and attribution details.<br><a href="https://www.pexels.com/photo/young-athletes-exercising-by-pushing-a-wall-4853030/" target="_blank" rel="noreferrer">Free Pexels photo option: athletes pushing against a wall</a> · <a href="https://www.pexels.com/license/" target="_blank" rel="noreferrer">Pexels license</a>. This preview uses original vector diagrams rather than embedding an external photo.</div>
+</section>
+
+<div class="controls"><button class="btn" id="backBtn">← Back</button><span id="stepText">Page 1 of 6</span><button class="btn primary" id="nextBtn">Next →</button></div>
+</main>
+</div>
+
+<script>
+(() => {
+  const screens=[...document.querySelectorAll(".screen")];
+  const nav=[...document.querySelectorAll(".lesson-nav button")];
+  const labels=["WELCOME","THE RULE","FIND THE PAIR","REAL-WORLD EXAMPLES","ROCKETS IN SPACE","CHECK YOUR LEARNING"];
+  let current=0,highest=0,courseFinished=false;
+
+  function pageComplete(index){
+    if(index===0)return true;
+    if(index===1||index===2||index===5){
+      const questions=[...screens[index].querySelectorAll(".question")];
+      return questions.length>0&&questions.every(q=>q.dataset.answered==="true");
+    }
+    if(index===3)return screens[index].dataset.activityDone==="true";
+    if(index===4)return screens[index].dataset.activityDone==="true";
+    return false;
+  }
+
+  function allBeforeComplete(index){
+    for(let i=0;i<index;i++)if(!pageComplete(i))return false;
+    return true;
+  }
+
+  function updateControls(){
+    const next=document.getElementById("nextBtn");
+    const complete=pageComplete(current);
+    const canFinish=allBeforeComplete(current)&&complete;
+    document.getElementById("backBtn").disabled=current===0;
+    next.disabled=!canFinish;
+    next.textContent=current===screens.length-1?(courseFinished?"Restart course ↻":"Complete course"):"Next →";
+    const gate=document.getElementById("gateMessage");
+    if(!complete){
+      gate.textContent=current===3
+        ?"Choose one real-world situation above to complete this activity."
+        :current===4
+          ?"Start the rocket engine once to complete this activity."
+          :"Answer every question on this page to continue.";
+      gate.classList.add("show");
+    }else{
+      gate.classList.remove("show");
+      gate.textContent="";
+    }
+    nav.forEach((b,i)=>{
+      b.disabled=!allBeforeComplete(i);
+      b.classList.toggle("active",i===current);
+      b.classList.toggle("done",i<highest);
+      b.setAttribute("aria-current",i===current?"step":"false");
+    });
+  }
+
+  function show(index){
+    if(!allBeforeComplete(index)){
+      const gate=document.getElementById("gateMessage");
+      gate.textContent="Complete the current page activity before moving ahead.";
+      gate.classList.add("show");
+      return;
+    }
+    current=Math.max(0,Math.min(screens.length-1,index));
+    highest=Math.max(highest,current+1);
+    screens.forEach((s,i)=>s.classList.toggle("active",i===current));
+    document.getElementById("sectionLabel").textContent=labels[current];
+    document.getElementById("stepText").textContent=`Page ${current+1} of ${screens.length}`;
+    document.getElementById("progressText").textContent=`${highest} of ${screens.length}`;
+    document.getElementById("progressFill").style.width=`${highest/screens.length*100}%`;
+    updateControls();
+  }
+
+  // Shuffle each set of answer choices at startup and whenever the course restarts.
+  function shuffleChoiceSets(){
+    document.querySelectorAll(".answers,.scenario").forEach(group=>{
+      let items=[...group.children];
+      if(!group.dataset.orderReady){
+        items.forEach((item,i)=>item.dataset.shuffleOrder=String(i));
+        group.dataset.lastOrder=items.map((_,i)=>i).join(",");
+        group.dataset.orderReady="true";
+      }
+      items.sort((a,b)=>Number(a.dataset.shuffleOrder)-Number(b.dataset.shuffleOrder));
+      for(let i=items.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [items[i],items[j]]=[items[j],items[i]];
+      }
+      let key=items.map(item=>item.dataset.shuffleOrder).join(",");
+      if(items.length>1&&key===group.dataset.lastOrder){
+        items.push(items.shift());
+        key=items.map(item=>item.dataset.shuffleOrder).join(",");
+      }
+      items.forEach(item=>group.appendChild(item));
+      group.dataset.lastOrder=key;
+    });
+  }
+
+  function resetCourse(){
+    current=0;highest=0;courseFinished=false;
+    document.querySelectorAll(".question").forEach(q=>{
+      q.dataset.answered="false";
+      q.querySelectorAll(".answer").forEach(a=>a.classList.remove("correct","incorrect"));
+      const f=q.querySelector(".feedback");if(f){f.textContent="";f.style.color="";}
+    });
+    document.querySelectorAll(".scenario button").forEach(b=>b.classList.remove("selected"));
+    document.getElementById("sceneResult").innerHTML="<h3>Choose a situation above</h3><p>We’ll identify both objects and both forces.</p>";
+    const rocketPage=screens[4];
+    rocketPage.dataset.activityDone="false";
+    document.getElementById("rocketScene").classList.remove("firing");
+    document.getElementById("engineState").textContent="Engine off";
+    document.getElementById("engineButton").textContent="Start the engine";
+    document.getElementById("engineButton").setAttribute("aria-pressed","false");
+    document.getElementById("engineFeedback").textContent="With the engine off, there is no thrust in this simplified example. Toggle the engine to see what changes when the rocket ejects propellant.";
+    const finish=document.getElementById("finish");finish.classList.remove("show");finish.textContent="";
+    shuffleChoiceSets();
+    show(0);
+  }
+
+  nav.forEach(button=>button.addEventListener("click",()=>show(Number(button.dataset.go))));
+  document.getElementById("backBtn").addEventListener("click",()=>show(current-1));
+  document.getElementById("nextBtn").addEventListener("click",()=>{
+    if(current===screens.length-1){courseFinished=true;document.getElementById("finish").classList.add("show");document.getElementById("finish").innerHTML="<strong>Course complete!</strong> You can restart to review the lesson with the answer choices shuffled again.";updateControls();}
+    else show(current+1);
+  });
+
+  document.querySelectorAll(".question .answer").forEach(button=>button.addEventListener("click",()=>{
+    const q=button.closest(".question");
+    q.querySelectorAll(".answer").forEach(a=>a.classList.remove("correct","incorrect"));
+    const correct=button.dataset.correct==="true";
+    button.classList.add(correct?"correct":"incorrect");
+    q.dataset.answered="true";
+    const feedback=q.querySelector(".feedback");
+    feedback.textContent=correct
+      ?"That’s right. You identified the force acting on the other object."
+      :"Not quite. Look for an equal-strength force in the opposite direction acting on the other object.";
+    feedback.style.color=correct?"#24734e":"#88192a";
+    if(q.closest("#quiz"))document.getElementById("finish").classList.remove("show");
+    updateControls();
+  }));
+
+  const scenes={
+    walk:["Walking forward","Your foot pushes the ground backward. The ground pushes your foot—and you—forward. The forces act on the ground and person."],
+    rocket:["Rocket launch","The rocket pushes exhaust gases downward. The gases push the rocket upward. The pair acts on different objects."],
+    swim:["Swimming away","The swimmer pushes water backward. The water pushes the swimmer forward. Motion also depends on drag and other forces."],
+    ball:["Catching a ball","Your hands exert a force on the ball to slow it. The ball exerts an equal-strength force on your hands in the opposite direction."]
+  };
+  document.querySelectorAll(".scenario button").forEach(button=>button.addEventListener("click",()=>{
+    document.querySelectorAll(".scenario button").forEach(item=>item.classList.remove("selected"));
+    button.classList.add("selected");
+    const [title,body]=scenes[button.dataset.scene];
+    document.getElementById("sceneResult").innerHTML=`<h3>${title}: the force pair</h3><p>${body}</p>`;
+    screens[3].dataset.activityDone="true";
+    updateControls();
+  }));
+
+  document.getElementById("engineButton").addEventListener("click",()=>{
+    const button=document.getElementById("engineButton");
+    const firing=button.getAttribute("aria-pressed")!=="true";
+    button.setAttribute("aria-pressed",String(firing));
+    document.getElementById("rocketScene").classList.toggle("firing",firing);
+    document.getElementById("engineState").textContent=firing?"Engine firing":"Engine off";
+    button.textContent=firing?"Stop the engine":"Start the engine";
+    document.getElementById("engineFeedback").textContent=firing
+      ?"The engine sends exhaust downward. The exhaust pushes the rocket upward with an equal-strength force. The rocket can accelerate in space without air."
+      :"Thrust stops in this simplified view. When the engine fires again, the rocket will push exhaust backward and the exhaust will push the rocket forward.";
+    if(firing)screens[4].dataset.activityDone="true";
+    updateControls();
+  });
+
+  document.getElementById("scoreBtn").addEventListener("click",()=>{
+    const questions=[...document.querySelectorAll("#quiz [data-quiz]")];
+    const answered=questions.filter(q=>q.dataset.answered==="true");
+    const score=questions.filter(q=>q.querySelector(".answer.correct")).length;
+    const finish=document.getElementById("finish");
+    finish.classList.add("show");
+    finish.innerHTML=answered.length<questions.length
+      ?`<strong>${answered.length} of ${questions.length} answered.</strong> Answer every question to complete the quiz.`
+      :`<strong>Your score: ${score} / ${questions.length}.</strong> ${score===questions.length?"Excellent work—you can identify force pairs and apply the law to rockets.":"Review the rule: paired forces have equal magnitude, opposite directions, and act on different objects. You can change any answer before completing the course."}`;
+    updateControls();
+  });
+
+  shuffleChoiceSets();
+  show(0);
+})();
+</script>
+</body>
+</html>

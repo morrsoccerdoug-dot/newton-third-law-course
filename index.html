@@ -250,7 +250,16 @@
   nav.forEach(button=>button.addEventListener("click",()=>show(Number(button.dataset.go))));
   document.getElementById("backBtn").addEventListener("click",()=>show(current-1));
   document.getElementById("nextBtn").addEventListener("click",()=>{
-    if(current===screens.length-1){courseFinished=true;document.getElementById("finish").classList.add("show");document.getElementById("finish").innerHTML="<strong>Course complete!</strong> You can restart to review the lesson with the answer choices shuffled again.";updateControls();}
+    if(current===screens.length-1){
+      if(courseFinished){resetCourse();return;}
+      courseFinished=true;
+      const questions=[...document.querySelectorAll("#quiz [data-quiz]")];
+      const score=questions.filter(q=>q.querySelector(".answer.correct")).length;
+      const finish=document.getElementById("finish");
+      finish.classList.add("show");
+      finish.innerHTML=`<strong>Course complete · Quiz score: ${score} / ${questions.length}.</strong> Screenshot this page and submit it in Canvas.`;
+      updateControls();
+    }
     else show(current+1);
   });
 
